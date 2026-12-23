@@ -1,0 +1,112 @@
+{
+  "fields": {
+    "actconn": {
+      "number": 19,
+      "type": "sint64"
+    },
+    "backend": {
+      "number": 5,
+      "type": "string"
+    },
+    "backend_queue": {
+      "number": 26,
+      "type": "sint64"
+    },
+    "beconn": {
+      "number": 21,
+      "type": "sint64"
+    },
+    "bytes_read": {
+      "number": 14,
+      "type": "sint64"
+    },
+    "bytes_read_plus": {
+      "number": 15,
+      "type": "bool"
+    },
+    "captured_request_cookie": {
+      "number": 16,
+      "type": "string"
+    },
+    "captured_response_cookie": {
+      "number": 17,
+      "type": "string"
+    },
+    "client_ip": {
+      "number": 1,
+      "type": "bytes"
+    },
+    "client_port": {
+      "number": 2,
+      "type": "sint64"
+    },
+    "feconn": {
+      "number": 20,
+      "type": "sint64"
+    },
+    "frontend_transport": {
+      "number": 4,
+      "type": "string"
+    },
+    "http_request_line": {
+      "number": 27,
+      "type": "string"
+    },
+    "request_date": {
+      "number": 3,
+      "type": "int64"
+    },
+    "retries": {
+      "number": 23,
+      "type": "sint64"
+    },
+    "retries_plus": {
+      "number": 24,
+      "type": "bool"
+    },
+    "server": {
+      "number": 6,
+      "type": "string"
+    },
+    "srv_conn": {
+      "number": 22,
+      "type": "uint64"
+    },
+    "srv_queue": {
+      "number": 25,
+      "type": "sint64"
+    },
+    "status_code": {
+      "number": 13,
+      "type": "sint64"
+    },
+    "termination_state_cookie": {
+      "number": 18,
+      "type": "string"
+    },
+    "time_active_ms": {
+      "number": 11,
+      "type": "sint64"
+    },
+    "time_active_ms_plus": {
+      "number": 12,
+      "type": "bool"
+    },
+    "time_connect_ms": {
+      "number": 9,
+      "type": "sint64"
+    },
+    "time_queue_ms": {
+      "number": 8,
+      "type": "sint64"
+    },
+    "time_request_ms": {
+      "number": 7,
+      "type": "sint64"
+    },
+    "time_response_ms": {
+      "number": 10,
+      "type": "sint64"
+    }
+  }
+}

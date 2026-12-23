@@ -1,0 +1,1 @@
+log-format "v6|%Ts.%ms|%H|%pid|%lc|%ci|%ST|%B|%U|%tsc|%TR/%Tw/%Tc/%Tr/%Ta|%ac/%fc/%bc/%sc/%rc|%sq/%bq|%[var(txn.tenantTier),url_enc]|%[var(txn.log_rate),url_enc]|%[var(txn.tenantID),url_enc]|%[var(txn.request_type),url_enc]|%[var(txn.req_id),url_enc]|%[var(txn.target_host),url_enc]|%b|%s|%HM %HP ;"

@@ -1,0 +1,8231 @@
+{
+  "schema_version": 1,
+  "haproxy": {
+    "ref": "v3.4.10",
+    "commit": "e53619d851d6b44de4f11187b8086c56b5ae42f3",
+    "version": "3.4.10-e53619d",
+    "version_check": "commit"
+  },
+  "build": {
+    "target": "osx",
+    "options": [
+      "USE_OPENSSL=1",
+      "USE_QUIC=1",
+      "USE_PCRE2=1",
+      "USE_PCRE2_JIT=1"
+    ],
+    "features": [
+      "ACME",
+      "CPU_AFFINITY",
+      "GETADDRINFO",
+      "KQUEUE",
+      "LIBCRYPT",
+      "OPENSSL",
+      "PCRE2",
+      "PCRE2_JIT",
+      "POLL",
+      "QUIC",
+      "SLZ",
+      "SSL",
+      "THREAD",
+      "TPROXY",
+      "TRACE"
+    ],
+    "disabled": [
+      "51DEGREES",
+      "ACCEPT4",
+      "BACKTRACE",
+      "CLOSEFROM",
+      "CRYPT_H",
+      "DEVICEATLAS",
+      "DL",
+      "ECH",
+      "ENGINE",
+      "EPOLL",
+      "EVPORTS",
+      "KTLS",
+      "LIBATOMIC",
+      "LINUX_CAP",
+      "LINUX_SPLICE",
+      "LINUX_TPROXY",
+      "LUA",
+      "MATH",
+      "MEMORY_PROFILING",
+      "NETFILTER",
+      "NS",
+      "OBSOLETE_LINKER",
+      "OPENSSL_AWSLC",
+      "OPENSSL_WOLFSSL",
+      "OT",
+      "PCRE",
+      "PCRE_JIT",
+      "PRCTL",
+      "PROCCTL",
+      "PROMEX",
+      "PTHREAD_EMULATION",
+      "QUIC_OPENSSL_COMPAT",
+      "RT",
+      "SHM_OPEN",
+      "STATIC_PCRE",
+      "STATIC_PCRE2",
+      "TFO",
+      "THREAD_DUMP",
+      "WURFL",
+      "ZLIB"
+    ]
+  },
+  "typecasts": [
+    "str",
+    "sint",
+    "bool",
+    "raw"
+  ],
+  "node_options": [
+    {
+      "name": "M",
+      "macro": "LOG_OPT_MANDATORY",
+      "mask": 2
+    },
+    {
+      "name": "Q",
+      "macro": "LOG_OPT_QUOTE",
+      "mask": 4
+    },
+    {
+      "name": "X",
+      "macro": "LOG_OPT_HEXA",
+      "mask": 1
+    },
+    {
+      "name": "E",
+      "macro": "LOG_OPT_ESC",
+      "mask": 64
+    },
+    {
+      "name": "bin",
+      "macro": "LOG_OPT_BIN",
+      "mask": 256
+    },
+    {
+      "name": "utf8",
+      "macro": "LOG_OPT_UTF8",
+      "mask": 512
+    },
+    {
+      "name": "json",
+      "macro": "LOG_OPT_ENCODE_JSON",
+      "mask": 4096
+    },
+    {
+      "name": "cbor",
+      "macro": "LOG_OPT_ENCODE_CBOR",
+      "mask": 8192
+    }
+  ],
+  "aliases": [
+    {
+      "name": "o",
+      "kind": "LOG_FMT_GLOBAL",
+      "mode": "tcp",
+      "global": true,
+      "comment": "global option"
+    },
+    {
+      "name": "OG",
+      "kind": "LOG_FMT_ORIGIN",
+      "mode": "tcp",
+      "comment": "human readable log origin"
+    },
+    {
+      "name": "B",
+      "kind": "LOG_FMT_BYTES",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "bytes from server to client"
+    },
+    {
+      "name": "CC",
+      "kind": "LOG_FMT_CCLIENT",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQHDR"
+      ],
+      "comment": "client cookie"
+    },
+    {
+      "name": "CS",
+      "kind": "LOG_FMT_CSERVER",
+      "mode": "http",
+      "log_wait": [
+        "LW_RSPHDR"
+      ],
+      "comment": "server cookie"
+    },
+    {
+      "name": "H",
+      "kind": "LOG_FMT_HOSTNAME",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "Hostname"
+    },
+    {
+      "name": "ID",
+      "kind": "LOG_FMT_UNIQUEID",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Unique ID"
+    },
+    {
+      "name": "ST",
+      "kind": "LOG_FMT_STATUS",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_RESP"
+      ],
+      "comment": "status code"
+    },
+    {
+      "name": "T",
+      "kind": "LOG_FMT_DATEGMT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "date GMT"
+    },
+    {
+      "name": "Ta",
+      "kind": "LOG_FMT_Ta",
+      "mode": "http",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Time active (tr to end)"
+    },
+    {
+      "name": "Tc",
+      "kind": "LOG_FMT_TC",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Tc"
+    },
+    {
+      "name": "Th",
+      "kind": "LOG_FMT_Th",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Time handshake"
+    },
+    {
+      "name": "Ti",
+      "kind": "LOG_FMT_Ti",
+      "mode": "http",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Time idle"
+    },
+    {
+      "name": "Tl",
+      "kind": "LOG_FMT_DATELOCAL",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "date local timezone"
+    },
+    {
+      "name": "Tq",
+      "kind": "LOG_FMT_TQ",
+      "mode": "http",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Tq=Th+Ti+TR"
+    },
+    {
+      "name": "Tr",
+      "kind": "LOG_FMT_Tr",
+      "mode": "http",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Tr"
+    },
+    {
+      "name": "TR",
+      "kind": "LOG_FMT_TR",
+      "mode": "http",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Time to receive a valid request"
+    },
+    {
+      "name": "Td",
+      "kind": "LOG_FMT_TD",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Td = Tt - (Tq + Tw + Tc + Tr)"
+    },
+    {
+      "name": "Ts",
+      "kind": "LOG_FMT_TS",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "timestamp GMT"
+    },
+    {
+      "name": "Tt",
+      "kind": "LOG_FMT_TT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Tt"
+    },
+    {
+      "name": "Tu",
+      "kind": "LOG_FMT_TU",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Tu = Tt -Ti"
+    },
+    {
+      "name": "Tw",
+      "kind": "LOG_FMT_TW",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "Tw"
+    },
+    {
+      "name": "U",
+      "kind": "LOG_FMT_BYTES_UP",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "bytes from client to server"
+    },
+    {
+      "name": "ac",
+      "kind": "LOG_FMT_ACTCONN",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "actconn"
+    },
+    {
+      "name": "b",
+      "kind": "LOG_FMT_BACKEND",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "backend"
+    },
+    {
+      "name": "bc",
+      "kind": "LOG_FMT_BECONN",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "beconn"
+    },
+    {
+      "name": "bi",
+      "kind": "LOG_FMT_BACKENDIP",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BCKIP"
+      ],
+      "comment": "backend source ip"
+    },
+    {
+      "name": "bp",
+      "kind": "LOG_FMT_BACKENDPORT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BCKIP"
+      ],
+      "comment": "backend source port"
+    },
+    {
+      "name": "bq",
+      "kind": "LOG_FMT_BCKQUEUE",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "backend_queue"
+    },
+    {
+      "name": "ci",
+      "kind": "LOG_FMT_CLIENTIP",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_CLIP",
+        "LW_XPRT"
+      ],
+      "comment": "client ip"
+    },
+    {
+      "name": "cp",
+      "kind": "LOG_FMT_CLIENTPORT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_CLIP",
+        "LW_XPRT"
+      ],
+      "comment": "client port"
+    },
+    {
+      "name": "f",
+      "kind": "LOG_FMT_FRONTEND",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "frontend"
+    },
+    {
+      "name": "fc",
+      "kind": "LOG_FMT_FECONN",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "feconn"
+    },
+    {
+      "name": "fi",
+      "kind": "LOG_FMT_FRONTENDIP",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_FRTIP",
+        "LW_XPRT"
+      ],
+      "comment": "frontend ip"
+    },
+    {
+      "name": "fp",
+      "kind": "LOG_FMT_FRONTENDPORT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_FRTIP",
+        "LW_XPRT"
+      ],
+      "comment": "frontend port"
+    },
+    {
+      "name": "ft",
+      "kind": "LOG_FMT_FRONTEND_XPRT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "frontend with transport mode"
+    },
+    {
+      "name": "hr",
+      "kind": "LOG_FMT_HDRREQUEST",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_REQHDR"
+      ],
+      "comment": "header request"
+    },
+    {
+      "name": "hrl",
+      "kind": "LOG_FMT_HDRREQUESTLIST",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_REQHDR"
+      ],
+      "comment": "header request list"
+    },
+    {
+      "name": "hs",
+      "kind": "LOG_FMT_HDRRESPONS",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_RSPHDR"
+      ],
+      "comment": "header response"
+    },
+    {
+      "name": "hsl",
+      "kind": "LOG_FMT_HDRRESPONSLIST",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_RSPHDR"
+      ],
+      "comment": "header response list"
+    },
+    {
+      "name": "HM",
+      "kind": "LOG_FMT_HTTP_METHOD",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "HTTP method"
+    },
+    {
+      "name": "HP",
+      "kind": "LOG_FMT_HTTP_PATH",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "HTTP relative or absolute path"
+    },
+    {
+      "name": "HPO",
+      "kind": "LOG_FMT_HTTP_PATH_ONLY",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "HTTP path only (without host nor query string)"
+    },
+    {
+      "name": "HQ",
+      "kind": "LOG_FMT_HTTP_QUERY",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "HTTP query"
+    },
+    {
+      "name": "HU",
+      "kind": "LOG_FMT_HTTP_URI",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "HTTP full URI"
+    },
+    {
+      "name": "HV",
+      "kind": "LOG_FMT_HTTP_VERSION",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "HTTP version"
+    },
+    {
+      "name": "lc",
+      "kind": "LOG_FMT_LOGCNT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "log counter"
+    },
+    {
+      "name": "ms",
+      "kind": "LOG_FMT_MS",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "accept date millisecond"
+    },
+    {
+      "name": "pid",
+      "kind": "LOG_FMT_PID",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "log pid"
+    },
+    {
+      "name": "r",
+      "kind": "LOG_FMT_REQ",
+      "mode": "http",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "request"
+    },
+    {
+      "name": "rc",
+      "kind": "LOG_FMT_RETRIES",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "retries"
+    },
+    {
+      "name": "rt",
+      "kind": "LOG_FMT_COUNTER",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_REQ"
+      ],
+      "comment": "request counter (HTTP or TCP session)"
+    },
+    {
+      "name": "s",
+      "kind": "LOG_FMT_SERVER",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_SVID"
+      ],
+      "comment": "server"
+    },
+    {
+      "name": "sc",
+      "kind": "LOG_FMT_SRVCONN",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "srv_conn"
+    },
+    {
+      "name": "si",
+      "kind": "LOG_FMT_SERVERIP",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_SVIP"
+      ],
+      "comment": "server destination ip"
+    },
+    {
+      "name": "sp",
+      "kind": "LOG_FMT_SERVERPORT",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_SVIP"
+      ],
+      "comment": "server destination port"
+    },
+    {
+      "name": "sq",
+      "kind": "LOG_FMT_SRVQUEUE",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "srv_queue"
+    },
+    {
+      "name": "sslc",
+      "kind": "LOG_FMT_SSL_CIPHER",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_XPRT"
+      ],
+      "comment": "client-side SSL ciphers"
+    },
+    {
+      "name": "sslv",
+      "kind": "LOG_FMT_SSL_VERSION",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_XPRT"
+      ],
+      "comment": "client-side SSL protocol version"
+    },
+    {
+      "name": "t",
+      "kind": "LOG_FMT_DATE",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "date"
+    },
+    {
+      "name": "tr",
+      "kind": "LOG_FMT_tr",
+      "mode": "http",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "date of start of request"
+    },
+    {
+      "name": "trg",
+      "kind": "LOG_FMT_trg",
+      "mode": "http",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "date of start of request, GMT"
+    },
+    {
+      "name": "trl",
+      "kind": "LOG_FMT_trl",
+      "mode": "http",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "date of start of request, local"
+    },
+    {
+      "name": "ts",
+      "kind": "LOG_FMT_TERMSTATE",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_BYTES"
+      ],
+      "comment": "termination state"
+    },
+    {
+      "name": "tsc",
+      "kind": "LOG_FMT_TERMSTATE_CK",
+      "mode": "tcp",
+      "log_wait": [
+        "LW_INIT"
+      ],
+      "comment": "termination state"
+    }
+  ],
+  "fetch_contexts": [
+    "frontend tcp-request connection rule",
+    "frontend tcp-request session rule",
+    "frontend tcp-request content rule",
+    "frontend http-request header rule",
+    "frontend http-request body rule",
+    "frontend use-backend rule",
+    "backend tcp-request content rule",
+    "backend http-request header rule",
+    "backend http-request body rule",
+    "backend use-server, balance or stick-match rule",
+    "server source selection",
+    "backend tcp-response content rule",
+    "backend http-response header rule",
+    "backend http-response body rule",
+    "backend stick-store rule",
+    "frontend tcp-response content rule",
+    "frontend http-response header rule",
+    "frontend http-response body rule",
+    "logs",
+    "backend tcp-check rule",
+    "configuration parser",
+    "CLI parser"
+  ],
+  "fetches": [
+    {
+      "name": "accept_date",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "acl",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "act_conn",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "always_false",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "always_true",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "avg_queue",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "base",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "base32",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "base32+src",
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "baseq",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "bc.timer.connect",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_be_queue",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_dst",
+      "out": "addr",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_dst_port",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_err",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_err_name",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_err_str",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_glitches",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_http_major",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_nb_streams",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_reused",
+      "out": "bool",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_rtt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_rttvar",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_settings_streams_limit",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_src",
+      "out": "addr",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_src_port",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bc_srv_queue",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_conn",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "be_conn_free",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "be_connect_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_id",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_name",
+      "out": "str",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_queue_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_server_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_sess_rate",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "be_tarpit_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "be_tunnel_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bin",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "bin",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "bool",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "bs.aborted",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bs.debug_str",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bs.id",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bs.rst_code",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "bytes_in",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "bytes_out",
+      "out": "sint",
+      "contexts": ".........YYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "capture.req.hdr",
+      "args": [
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "capture.req.method",
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "capture.req.uri",
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "capture.req.ver",
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "capture.res.hdr",
+      "args": [
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "capture.res.ver",
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "connslots",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cook",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "cook_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "cook_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "cookie",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "cpu_calls",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cpu_ns_avg",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cpu_ns_tot",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cpu_usage_grp",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cpu_usage_proc",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cpu_usage_thr",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "cur_client_timeout",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "cur_connect_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "cur_queue_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "cur_server_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "cur_tarpit_timeout",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "cur_tunnel_timeout",
+      "out": "sint",
+      "contexts": "......YYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "date",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "date_us",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "distcc_body",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "distcc_param",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "dst",
+      "out": "addr",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "dst_conn",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "dst_is_local",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "dst_port",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "dump_all_vars",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "env",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "fc.timer.handshake",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc.timer.total",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fc_dst",
+      "out": "addr",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_dst_is_local",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_dst_port",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_err",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_err_name",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_err_str",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_glitches",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_http_major",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_lost",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_nb_streams",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_pp_authority",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_pp_tlv",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fc_pp_unique_id",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_rcvd_proxy",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_retrans",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_rtt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_rttvar",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_settings_streams_limit",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fc_src",
+      "out": "addr",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_src_is_local",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_src_port",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fc_unacked",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "fcgi.docroot",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "fcgi.index",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "fe_client_timeout",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fe_conn",
+      "args": [
+        {
+          "type": "frontend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "fe_defbe",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fe_id",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fe_name",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fe_req_rate",
+      "args": [
+        {
+          "type": "frontend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "fe_sess_rate",
+      "args": [
+        {
+          "type": "frontend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "fe_tarpit_timeout",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fs.aborted",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fs.debug_str",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fs.id",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "fs.rst_code",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "h2_enabled",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "hdr",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "hdr_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "hdr_ip",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "addr",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "hdr_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "hostname",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "http_auth",
+      "args": [
+        {
+          "type": "user list"
+        }
+      ],
+      "out": "bool",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "http_auth_bearer",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "http_auth_group",
+      "args": [
+        {
+          "type": "user list"
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "http_auth_pass",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "http_auth_type",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "http_auth_user",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "http_first_req",
+      "out": "bool",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "int",
+      "args": [
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "internal.htx.data",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx.free",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx.free_data",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx.has_eom",
+      "out": "bool",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx.nbblks",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx.size",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx.used",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx_blk.data",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx_blk.hdrname",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx_blk.hdrval",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx_blk.size",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx_blk.start_line",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.htx_blk.type",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "internal.strm.is_htx",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "ipv4",
+      "args": [
+        {
+          "type": "IPv4 address"
+        }
+      ],
+      "out": "ipv4",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "ipv6",
+      "args": [
+        {
+          "type": "IPv6 address"
+        }
+      ],
+      "out": "ipv6",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "last_entity",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "last_rule_file",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "last_rule_line",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "lat_ns_avg",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "lat_ns_tot",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "meth",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "meth",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "method",
+      "out": "meth",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "nbproc",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "nbsrv",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "path",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "pathq",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "payload",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "payload_lv",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYYYYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "pid",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "prio_class",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "prio_offset",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "proc",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "query",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "queue",
+      "args": [
+        {
+          "type": "backend"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "quic_enabled",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "rand",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "rdp_cookie",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "rdp_cookie_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "rep_ssl_hello_type",
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "req.body",
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.body_len",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.body_param",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.body_size",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.bytes_in",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "req.bytes_out",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "req.cook",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.cook_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.cook_names",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.cook_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.fhdr",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.fhdr_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdr",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdr_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdr_ip",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "addr",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdr_names",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdr_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdrs",
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.hdrs_bin",
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.len",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.payload",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.payload_lv",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.proto_http",
+      "out": "bool",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "req.rdp_cookie",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.rdp_cookie_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ssl_alpn",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ssl_cipherlist",
+      "out": "bin",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "req.ssl_ec_ext",
+      "out": "bool",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ssl_hello_type",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ssl_keyshare_groups",
+      "out": "bin",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "req.ssl_sigalgs",
+      "out": "bin",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "req.ssl_sni",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ssl_st_ext",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ssl_supported_groups",
+      "out": "bin",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "req.ssl_ver",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.timer.hdr",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.timer.idle",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.timer.queue",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "req.timer.tq",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req.ver",
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "req_len",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req_proto_http",
+      "out": "bool",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "req_ssl_hello_type",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req_ssl_sni",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req_ssl_ver",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "req_ver",
+      "out": "str",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "request_date",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "res.body",
+      "out": "bin",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.body_len",
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.body_size",
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.bytes_in",
+      "out": "sint",
+      "contexts": ".........YYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "res.bytes_out",
+      "out": "sint",
+      "contexts": ".........YYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "res.cache_hit",
+      "out": "bool",
+      "contexts": "..........YYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "res.cache_name",
+      "out": "str",
+      "contexts": "..........YYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "res.comp",
+      "out": "bool",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "res.comp_algo",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "res.cook",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.cook_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.cook_names",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.cook_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.fhdr",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.fhdr_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdr",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdr_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdr_ip",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "addr",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdr_names",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdr_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdrs",
+      "out": "bin",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.hdrs_bin",
+      "out": "bin",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.len",
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.payload",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "bin",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.payload_lv",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.ssl_hello_type",
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.timer.data",
+      "out": "sint",
+      "contexts": ".........YYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "res.timer.hdr",
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "res.ver",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "resp_ver",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_bytes_in_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_bytes_out_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_clr_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_clr_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_conn_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_conn_cur",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_conn_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_get_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_get_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_get_gpt0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_glitch_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_glitch_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_gpc0_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_gpc1_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_http_err_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_http_err_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_http_fail_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_http_fail_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_http_req_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_http_req_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_inc_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_inc_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_kbytes_in",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_kbytes_out",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_key",
+      "out": "any",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_sess_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_sess_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_tracked",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc0_trackers",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_bytes_in_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_bytes_out_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_clr_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_clr_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_clr_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_conn_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_conn_cur",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_conn_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_get_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_get_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_get_gpt0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_glitch_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_glitch_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_gpc0_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_gpc1_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_http_err_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_http_err_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_http_fail_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_http_fail_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_http_req_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_http_req_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_inc_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_inc_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_kbytes_in",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_kbytes_out",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_key",
+      "out": "any",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_sess_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_sess_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_tracked",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc1_trackers",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_bytes_in_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_bytes_out_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_clr_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_clr_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_conn_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_conn_cur",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_conn_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_get_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_get_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_get_gpt0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_glitch_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_glitch_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_gpc0_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_gpc1_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_http_err_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_http_err_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_http_fail_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_http_fail_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_http_req_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_http_req_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_inc_gpc0",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_inc_gpc1",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_kbytes_in",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_kbytes_out",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_key",
+      "out": "any",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_sess_cnt",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_sess_rate",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_tracked",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc2_trackers",
+      "args": [
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_bytes_in_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_bytes_out_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_clr_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_clr_gpc0",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_clr_gpc1",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_conn_cnt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_conn_cur",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_conn_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_get_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_get_gpc0",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_get_gpc1",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_get_gpt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_get_gpt0",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_glitch_cnt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_glitch_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_gpc0_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_gpc1_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_gpc_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_http_err_cnt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_http_err_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_http_fail_cnt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_http_fail_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_http_req_cnt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_http_req_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_inc_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_inc_gpc0",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_inc_gpc1",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_kbytes_in",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc_kbytes_out",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "sc_key",
+      "args": [
+        {
+          "type": "integer"
+        }
+      ],
+      "out": "any",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_sess_cnt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_sess_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_tracked",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "sc_trackers",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "scook",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "scook_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "scook_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "server_status",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "shdr",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "shdr_cnt",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "shdr_ip",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "addr",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "shdr_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "...........YYYYYYY.Y..",
+      "in_logs": false
+    },
+    {
+      "name": "so_id",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "so_name",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "spoe.engine-id",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "src",
+      "out": "addr",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_bytes_in_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_bytes_out_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_clr_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_clr_gpc0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_clr_gpc1",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_conn_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_conn_cur",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_conn_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_get_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_get_gpc0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_get_gpc1",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_get_gpt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_get_gpt0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_glitch_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_glitch_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_gpc0_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_gpc1_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_gpc_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_http_err_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_http_err_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_http_fail_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_http_fail_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_http_req_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_http_req_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_inc_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_inc_gpc0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_inc_gpc1",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_is_local",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_kbytes_in",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_kbytes_out",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_port",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_sess_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_sess_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "src_updt_conn_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "srv_conn",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_conn_free",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_id",
+      "out": "sint",
+      "contexts": "..........YYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "srv_is_up",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_iweight",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_name",
+      "out": "str",
+      "contexts": "..........YYYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "srv_queue",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_sess_rate",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_uweight",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "srv_weight",
+      "args": [
+        {
+          "type": "server"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc",
+      "out": "bool",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_alg_keysize",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_alpn",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_cipher",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_client_early_traffic_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_client_handshake_traffic_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_client_random",
+      "out": "bin",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_client_traffic_secret_0",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_curve",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_early_exporter_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_err",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_err_str",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_exporter_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_is_resumed",
+      "out": "bool",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_npn",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_protocol",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_server_handshake_traffic_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_server_random",
+      "out": "bin",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_server_traffic_secret_0",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_session_id",
+      "out": "bin",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_session_key",
+      "out": "bin",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_sni",
+      "out": "str",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_unique_id",
+      "out": "bin",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_bc_use_keysize",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_ca_err",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_ca_err_depth",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_chain_der",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_der",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_err",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_i_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_key_alg",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_notafter",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_notbefore",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_r_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_s_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_san",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_serial",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_sha1",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_sig_alg",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_used",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_verify",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_c_version",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_der",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_i_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_key_alg",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_notafter",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_notbefore",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_s_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_serial",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_sha1",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_sig_alg",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_f_version",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_alg_keysize",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_alpn",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_cipher",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_cipherlist_bin",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_cipherlist_hex",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_cipherlist_str",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_cipherlist_xxh",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_client_early_traffic_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_client_handshake_traffic_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_client_random",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_client_traffic_secret_0",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_crtname",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_curve",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_early_exporter_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_early_rcvd",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_ecformats_bin",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_eclist_bin",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_err",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_err_str",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_exporter_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_extlist_bin",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_has_crt",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_has_early",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_has_sni",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_is_resumed",
+      "out": "bool",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_npn",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_protocol",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_protocol_hello_id",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_server_handshake_traffic_secret",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_server_random",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_server_traffic_secret_0",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_session_id",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_session_key",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_sigalgs_bin",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_sni",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_supported_versions_bin",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_unique_id",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_fc_use_keysize",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_chain_der",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_der",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_i_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_key_alg",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_notafter",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_notbefore",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_s_dn",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_serial",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_sha1",
+      "out": "bin",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_sig_alg",
+      "out": "str",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "ssl_s_version",
+      "out": "sint",
+      "contexts": ".YYYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "status",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "stopping",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "str",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "table_avl",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "table_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "term_events",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "tgroup",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "thread",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "txn.conn_retries",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "txn.id32",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "txn.redispatched",
+      "out": "bool",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "txn.sess_term_state",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "txn.status",
+      "out": "sint",
+      "contexts": "...........YYYYYYYYY..",
+      "in_logs": true
+    },
+    {
+      "name": "txn.timer.total",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "txn.timer.user",
+      "out": "sint",
+      "contexts": "..YYYYYYYYYYYYYYYYY...",
+      "in_logs": true
+    },
+    {
+      "name": "unique-id",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "uptime",
+      "out": "sint",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "url",
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "url32",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "url32+src",
+      "out": "bin",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "url_ip",
+      "out": "ipv4",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "url_param",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "url_port",
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "urlp",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "urlp_val",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "sint",
+      "contexts": "..YYYYYYYYY...........",
+      "in_logs": false
+    },
+    {
+      "name": "uuid",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "var",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "out": "any",
+      "contexts": "YYYYYYYYYYYYYYYYYYYYYY",
+      "in_logs": true
+    },
+    {
+      "name": "wait_end",
+      "out": "bool",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    },
+    {
+      "name": "waiting_entity",
+      "out": "str",
+      "contexts": "YYYYYYYYYYYYYYYYYYYY.Y",
+      "in_logs": true
+    }
+  ],
+  "converters": [
+    {
+      "name": "add",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "add_item",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "aes_cbc_dec",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "aes_cbc_enc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "aes_gcm_dec",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "aes_gcm_enc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "and",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "b64dec",
+      "in": "str",
+      "out": "bin"
+    },
+    {
+      "name": "base2",
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "base64",
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "be2dec",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "be2hex",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "bool",
+      "in": "sint",
+      "out": "bool"
+    },
+    {
+      "name": "bytes",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "capture-req",
+      "args": [
+        {
+          "type": "integer"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "capture-res",
+      "args": [
+        {
+          "type": "integer"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "concat",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "cpl",
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "crc32",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "crc32c",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "cut_crlf",
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "date",
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "debug",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "any",
+      "out": "same"
+    },
+    {
+      "name": "digest",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "div",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "djb2",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "eth.data",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "eth.dst",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "eth.hdr",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "eth.proto",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "eth.src",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "eth.vlan",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "even",
+      "in": "sint",
+      "out": "bool"
+    },
+    {
+      "name": "fe_exists",
+      "in": "str",
+      "out": "bool"
+    },
+    {
+      "name": "field",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "fix_is_valid",
+      "in": "bin",
+      "out": "bool"
+    },
+    {
+      "name": "fix_tag_value",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "has_ctl",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bool"
+    },
+    {
+      "name": "hex",
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "hex2i",
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "hmac",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "host_only",
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "htonl",
+      "in": "sint",
+      "out": "bin"
+    },
+    {
+      "name": "http_date",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "iif",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bool",
+      "out": "str"
+    },
+    {
+      "name": "in_table",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "bool"
+    },
+    {
+      "name": "ip.data",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "ip.df",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "ip.dst",
+      "in": "bin",
+      "out": "addr"
+    },
+    {
+      "name": "ip.fp",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "ip.hdr",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "ip.proto",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "ip.src",
+      "in": "bin",
+      "out": "addr"
+    },
+    {
+      "name": "ip.tos",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "ip.ttl",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "ip.ver",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "ipmask",
+      "args": [
+        {
+          "type": "IPv4 mask"
+        },
+        {
+          "type": "IPv6 mask",
+          "optional": true
+        }
+      ],
+      "in": "addr",
+      "out": "addr"
+    },
+    {
+      "name": "json",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "json_query",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "any"
+    },
+    {
+      "name": "jwt_decrypt_cert",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "jwt_decrypt_jwk",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "jwt_decrypt_secret",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "jwt_header_query",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "any"
+    },
+    {
+      "name": "jwt_payload_query",
+      "args": [
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "any"
+    },
+    {
+      "name": "jwt_verify",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "jwt_verify_cert",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "language",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "le2dec",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "length",
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "lower",
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "ltime",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "ltrim",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_beg",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_beg_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_beg_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_beg_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_dir",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_dir_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_dir_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_dir_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_dom",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_dom_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_dom_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_dom_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_end",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_end_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_end_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_end_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "map_int_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "map_int_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "addr"
+    },
+    {
+      "name": "map_int_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "map_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "addr",
+      "out": "str"
+    },
+    {
+      "name": "map_ip_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "addr",
+      "out": "sint"
+    },
+    {
+      "name": "map_ip_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "addr",
+      "out": "addr"
+    },
+    {
+      "name": "map_ip_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "addr",
+      "out": "str"
+    },
+    {
+      "name": "map_reg",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_reg_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_reg_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_reg_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_regm",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_str",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_str_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_str_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_str_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_sub",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "map_sub_int",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "map_sub_ip",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "addr"
+    },
+    {
+      "name": "map_sub_key",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "mod",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "mqtt_field_value",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "mqtt_is_valid",
+      "in": "bin",
+      "out": "bool"
+    },
+    {
+      "name": "ms_ltime",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "ms_utime",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "mul",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "nbsrv",
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "neg",
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "not",
+      "in": "sint",
+      "out": "bool"
+    },
+    {
+      "name": "odd",
+      "in": "sint",
+      "out": "bool"
+    },
+    {
+      "name": "or",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "param",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "port_only",
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "protobuf",
+      "args": [
+        {
+          "type": "Protocol buffers field number"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "regsub",
+      "args": [
+        {
+          "type": "regex"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "reverse",
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "reverse_dom",
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "rfc7239_field",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "rfc7239_is_valid",
+      "in": "str",
+      "out": "bool"
+    },
+    {
+      "name": "rfc7239_n2nn",
+      "in": "str",
+      "out": "any"
+    },
+    {
+      "name": "rfc7239_n2np",
+      "in": "str",
+      "out": "any"
+    },
+    {
+      "name": "rfc7239_nn",
+      "in": "any",
+      "out": "str"
+    },
+    {
+      "name": "rfc7239_np",
+      "in": "any",
+      "out": "str"
+    },
+    {
+      "name": "rtrim",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "sdbm",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "secure_memcmp",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "bin",
+      "out": "bool"
+    },
+    {
+      "name": "set-var",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "any",
+      "out": "any"
+    },
+    {
+      "name": "sha1",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "sha2",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "srv_is_up",
+      "in": "str",
+      "out": "bool"
+    },
+    {
+      "name": "srv_queue",
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "strcmp",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "sint"
+    },
+    {
+      "name": "sub",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "table_bytes_in_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_bytes_out_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_clr_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_clr_gpc0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_clr_gpc1",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_conn_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_conn_cur",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_conn_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_expire",
+      "args": [
+        {
+          "type": "table"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_glitch_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_glitch_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpc0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpc0_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpc1",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpc1_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpc_rate",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpt",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_gpt0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_http_err_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_http_err_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_http_fail_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_http_fail_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_http_req_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_http_req_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_idle",
+      "args": [
+        {
+          "type": "table"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_inc_gpc",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_inc_gpc0",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_inc_gpc1",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_kbytes_in",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_kbytes_out",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_server_id",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_sess_cnt",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_sess_rate",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "table_trackers",
+      "args": [
+        {
+          "type": "table"
+        }
+      ],
+      "in": "any",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.dst",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.flags",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options.mss",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options.sack",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options.tsopt",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options.tsval",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options.wscale",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options.wsopt",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.options_list",
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "tcp.seq",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.src",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "tcp.win",
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "ub64dec",
+      "in": "str",
+      "out": "bin"
+    },
+    {
+      "name": "ub64enc",
+      "in": "bin",
+      "out": "str"
+    },
+    {
+      "name": "ungrpc",
+      "args": [
+        {
+          "type": "Protocol buffers field number"
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "bin"
+    },
+    {
+      "name": "unset-var",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "any",
+      "out": "any"
+    },
+    {
+      "name": "upper",
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "url_dec",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "url_enc",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "us_ltime",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "us_utime",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "utime",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "when",
+      "args": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string",
+          "optional": true
+        },
+        {
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "in": "any",
+      "out": "any"
+    },
+    {
+      "name": "word",
+      "args": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "str",
+      "out": "str"
+    },
+    {
+      "name": "wt6",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "x509_v_err_str",
+      "in": "sint",
+      "out": "str"
+    },
+    {
+      "name": "xor",
+      "args": [
+        {
+          "type": "string"
+        }
+      ],
+      "in": "sint",
+      "out": "sint"
+    },
+    {
+      "name": "xxh3",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "xxh32",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    },
+    {
+      "name": "xxh64",
+      "args": [
+        {
+          "type": "integer",
+          "optional": true
+        }
+      ],
+      "in": "bin",
+      "out": "sint"
+    }
+  ],
+  "casts": {
+    "addr": {
+      "addr": "c_pseudo",
+      "any": "c_none",
+      "bin": "c_pseudo",
+      "ipv4": "c_pseudo",
+      "ipv6": "c_pseudo",
+      "str": "c_pseudo"
+    },
+    "any": {
+      "addr": "c_pseudo",
+      "any": "c_none",
+      "bin": "c_pseudo",
+      "bool": "c_pseudo",
+      "ipv4": "c_pseudo",
+      "ipv6": "c_pseudo",
+      "meth": "c_pseudo",
+      "sint": "c_pseudo",
+      "str": "c_pseudo"
+    },
+    "bin": {
+      "any": "c_none",
+      "bin": "c_none",
+      "meth": "c_str2meth",
+      "str": "c_bin2str"
+    },
+    "bool": {
+      "any": "c_none",
+      "bin": "c_bool2bin",
+      "bool": "c_none",
+      "sint": "c_none",
+      "str": "c_int2str"
+    },
+    "ipv4": {
+      "addr": "c_none",
+      "any": "c_none",
+      "bin": "c_addr2bin",
+      "ipv4": "c_none",
+      "ipv6": "c_ip2ipv6",
+      "sint": "c_ip2int",
+      "str": "c_ip2str"
+    },
+    "ipv6": {
+      "addr": "c_none",
+      "any": "c_none",
+      "bin": "c_addr2bin",
+      "ipv4": "c_ipv62ip",
+      "ipv6": "c_none",
+      "str": "c_ipv62str"
+    },
+    "meth": {
+      "any": "c_none",
+      "bin": "c_meth2str",
+      "meth": "c_none",
+      "str": "c_meth2str"
+    },
+    "same": {},
+    "sint": {
+      "addr": "c_int2ip",
+      "any": "c_none",
+      "bin": "c_int2bin",
+      "bool": "c_none",
+      "ipv4": "c_int2ip",
+      "ipv6": "c_int2ipv6",
+      "sint": "c_none",
+      "str": "c_int2str"
+    },
+    "str": {
+      "addr": "c_str2addr",
+      "any": "c_none",
+      "bin": "c_none",
+      "bool": "c_str2int",
+      "ipv4": "c_str2ip",
+      "ipv6": "c_str2ipv6",
+      "meth": "c_str2meth",
+      "sint": "c_str2int",
+      "str": "c_none"
+    }
+  }
+}

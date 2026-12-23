@@ -1,0 +1,132 @@
+{
+  "fields": {
+    "accept_ms": {
+      "number": 2,
+      "type": "uint64"
+    },
+    "accept_ts": {
+      "number": 1,
+      "type": "int64"
+    },
+    "actconn": {
+      "number": 15,
+      "type": "sint64"
+    },
+    "backend": {
+      "number": 29,
+      "type": "string"
+    },
+    "backend_queue": {
+      "number": 22,
+      "type": "sint64"
+    },
+    "beconn": {
+      "number": 17,
+      "type": "sint64"
+    },
+    "bytes_read": {
+      "number": 5,
+      "type": "sint64"
+    },
+    "bytes_read_plus": {
+      "number": 6,
+      "type": "bool"
+    },
+    "bytes_uploaded": {
+      "number": 7,
+      "type": "sint64"
+    },
+    "client_ip": {
+      "number": 3,
+      "type": "bytes"
+    },
+    "feconn": {
+      "number": 16,
+      "type": "sint64"
+    },
+    "http_method": {
+      "number": 31,
+      "type": "string"
+    },
+    "http_path": {
+      "number": 32,
+      "type": "string"
+    },
+    "log_rate": {
+      "number": 24,
+      "type": "string"
+    },
+    "req_id": {
+      "number": 27,
+      "type": "string"
+    },
+    "request_type": {
+      "number": 26,
+      "type": "string"
+    },
+    "retries": {
+      "number": 19,
+      "type": "sint64"
+    },
+    "retries_plus": {
+      "number": 20,
+      "type": "bool"
+    },
+    "server": {
+      "number": 30,
+      "type": "string"
+    },
+    "srv_conn": {
+      "number": 18,
+      "type": "uint64"
+    },
+    "srv_queue": {
+      "number": 21,
+      "type": "sint64"
+    },
+    "status_code": {
+      "number": 4,
+      "type": "sint64"
+    },
+    "target_host": {
+      "number": 28,
+      "type": "string"
+    },
+    "tenant_id": {
+      "number": 25,
+      "type": "string"
+    },
+    "tenant_tier": {
+      "number": 23,
+      "type": "string"
+    },
+    "termination_state_cookie": {
+      "number": 8,
+      "type": "string"
+    },
+    "time_active_ms": {
+      "number": 13,
+      "type": "sint64"
+    },
+    "time_active_ms_plus": {
+      "number": 14,
+      "type": "bool"
+    },
+    "time_connect_ms": {
+      "number": 11,
+      "type": "sint64"
+    },
+    "time_queue_ms": {
+      "number": 10,
+      "type": "sint64"
+    },
+    "time_request_ms": {
+      "number": 9,
+      "type": "sint64"
+    },
+    "time_response_ms": {
+      "number": 12,
+      "type": "sint64"
+    }
+  }
+}

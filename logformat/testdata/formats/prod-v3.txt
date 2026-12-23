@@ -1,0 +1,1 @@
+log-format "v3|%Ts.%ms|%ci|%ST|%B|%U|%tsc|%TR/%Tw/%Tc/%Tr/%Ta|%ac/%fc/%bc/%sc/%rc|%sq/%bq|%[var(txn.tenantTier)]|%[var(txn.log_rate)]|%[var(txn.tenantID)]|%[var(txn.request_type)]|%[var(txn.req_id)]|%[var(txn.target_host)]|%b|%s|%HM %HP"

@@ -1,0 +1,8 @@
+# List of registered sample converter functions:
+field(integer,string[,integer]): str => str
+hex: str => bin
+ipmask(IPv4 mask[,IPv6 mask]): addr => addr
+json_query(string[,string]): any => str
+lower: str => str
+map_str_int(string[,integer]): sint => str
+protobuf(Protocol buffers field number[,string]): bin => bin

@@ -1,0 +1,38 @@
+#!/bin/sh
+# An s6-log processor that ships HAProxy log lines to Kafka as protobuf.
+#
+# When s6-log rotates a log file, it runs its processor with the rotated
+# file on stdin and archives what the processor writes to stdout. Here,
+# lfc-batch parses the lines into RecordBatch files and writes the lines
+# it cannot parse to stdout, so the archive holds exactly the rejects.
+# kcat then sends each file as one Kafka message: its stdin splits
+# messages on a delimiter, which protobuf bytes may contain, so batches
+# travel as file arguments.
+#
+# The exit status is kcat's. On a failed delivery s6-log runs the
+# processor again on the same file, so batches delivered before the
+# failure arrive twice; %H, %pid and %lc identify a line.
+#
+# HAProxy must log with "format raw", and s6-log must not timestamp lines
+# (no t or T directive) in front of the processor:
+#
+#   s6-log n20 s100000000 R10 !/etc/s6/haproxy-log/ship /var/log/haproxy
+
+set -eu
+
+KAFKA_BROKERS=${KAFKA_BROKERS:-kafka:9092}
+KAFKA_TOPIC=${KAFKA_TOPIC:-haproxy.v6}
+LFC_BATCH=${LFC_BATCH:-lfc-batch}
+KCAT=${KCAT:-kcat}
+
+dir=$(mktemp -d "${TMPDIR:-/tmp}/lfc-ship.XXXXXX")
+trap 'rm -rf "$dir"' EXIT
+
+# stdin is the rotated file; stdout, the rejected lines, is archived.
+"$LFC_BATCH" -dir "$dir"
+
+set -- "$dir"/*.bin
+[ -e "$1" ] || exit 0 # no line parsed
+
+# kcat's output goes to stderr, to keep it out of the archive.
+"$KCAT" -P -b "$KAFKA_BROKERS" -t "$KAFKA_TOPIC" -z zstd -H format=prodv6 "$@" >&2

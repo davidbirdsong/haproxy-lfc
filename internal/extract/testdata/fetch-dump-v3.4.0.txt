@@ -1,0 +1,33 @@
+# List of registered sample fetch functions:
+#                       _.---------------------- frontend tcp-request connection rule
+#                      / _.--------------------- frontend tcp-request session rule
+#                     / / _.-------------------- frontend tcp-request content rule
+#                    / / / _.------------------- frontend http-request header rule
+#                   / / / / _.------------------ frontend http-request body rule
+#                  / / / / / _.----------------- frontend use-backend rule
+#                 / / / / / / _.---------------- backend tcp-request content rule
+#                / / / / / / / _.--------------- backend http-request header rule
+#               / / / / / / / / _.-------------- backend http-request body rule
+#              / / / / / / / / / _.------------- backend use-server, balance or stick-match rule
+#             / / / / / / / / / / _.------------ server source selection
+#            / / / / / / / / / / / _.----------- backend tcp-response content rule
+#           / / / / / / / / / / / / _.---------- backend http-response header rule
+#          / / / / / / / / / / / / / _.--------- backend http-response body rule
+#         / / / / / / / / / / / / / / _.-------- backend stick-store rule
+#        / / / / / / / / / / / / / / / _.------- frontend tcp-response content rule
+#       / / / / / / / / / / / / / / / / _.------ frontend http-response header rule
+#      / / / / / / / / / / / / / / / / / _.----- frontend http-response body rule
+#     / / / / / / / / / / / / / / / / / / _.---- logs
+#    / / / / / / / / / / / / / / / / / / / _.--- backend tcp-check rule
+#   / / / / / / / / / / / / / / / / / / / / _.-- configuration parser
+#  / / / / / / / / / / / / / / / / / / / / / _.- CLI parser
+# / / / / / / / / / / / / / / / / / / / / / /  
+# | | | | | | | | | | | | | | | | | | | | | | 
+[ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . . ] accept_date([string]): sint
+[ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y ] acl(string[,string,string,string,string,string,string,string,string,string,string,string]): bool
+[ . . Y Y Y Y Y Y Y Y Y . . . . . . . . . . . ] base32+src: bin
+[ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . Y ] spoe.engine-id: str
+[ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . . ] src: addr
+[ . Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . . . ] ssl_fc_sni: str
+[ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y ] var(string[,string]): any
+[ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . Y ] wait_end: bool
